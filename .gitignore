@@ -3,6 +3,7 @@
 .env.example
 .env.*
 *.env
+!.env.example
 secrets.json
 config/secrets.py
 

@@ -40,7 +40,7 @@ The normal launcher starts all monitors and analysis services in background thre
 
 ## Repository layout
 
-**Current code:** the repository-root directories and `main.py`; `blue_team_system/` is legacy.
+**Current code:** the repository-root directories and `main.py` form the supported runtime.
 
 ```text
 ATLAS/
@@ -61,7 +61,7 @@ ATLAS/
 └── setup.iss               # Inno Setup installer definition
 ```
 
-`blue_team_system/` is a separate, older prototype with its own tests and requirements; the supported runtime documented here is the top-level `main.py` application.
+The supported runtime documented here is the top-level `main.py` application.
 
 ## Screenshots
 
@@ -90,7 +90,7 @@ py -3.10 -m pip install flask flask-limiter schedule scikit-learn Pillow
 
 ## Configuration
 
-Create a `.env` file beside `main.py`. Start from the variable names in [`config/secrets.example.py`](config/secrets.example.py):
+Create a `.env` file beside `main.py`. Start from [`.env.example`](.env.example):
 
 ```dotenv
 SUPABASE_URL=https://your-project-ref.supabase.co
@@ -98,10 +98,14 @@ SUPABASE_KEY=your_supabase_key
 
 # Needed for email OTP and threat notifications
 RESEND_API_KEY=your_resend_api_key
-SMTP_FROM=security@example.com
+SMTP_FROM=you@example.com
 
 # Recommended when exposing the Flask service
-FLASK_SECRET_KEY=use-a-long-random-secret
+FLASK_SECRET_KEY=<generate-a-random-value>
+
+# Optional recipients for notification and simulator tests
+TEST_EMAIL=you@example.com
+SIMULATOR_EMAIL=you@example.com
 ```
 
 Optional SMTP settings are `SMTP_HOST` (default: `smtp.resend.com`), `SMTP_PORT` (default: `465`), and `SMTP_USER` (default: `resend`).
@@ -150,7 +154,7 @@ Run the runtime test suite from this directory:
 py -3.10 -m unittest discover -s tests
 ```
 
-Some tests and imports require valid Supabase configuration. The legacy prototype test suite under `blue_team_system/tests/` uses `pytest` and is separate from the main runtime.
+Supabase-dependent integration tests are skipped when `SUPABASE_URL` or `SUPABASE_KEY` is not configured.
 
 To exercise the detector using the configurable local simulation:
 

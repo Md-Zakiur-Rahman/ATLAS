@@ -23,7 +23,10 @@ class FakeAlertManager:
 class ThreatEngineTests(unittest.TestCase):
     def make_engine(self):
         alert_manager = FakeAlertManager()
-        return ThreatEngine(alert_manager=alert_manager), alert_manager
+        engine = ThreatEngine(alert_manager=alert_manager)
+        engine.ransomware_rename_events = []
+        engine.file_access_events = []
+        return engine, alert_manager
 
     def test_mass_delete_detection_uses_configured_threshold(self):
         engine, alert_manager = self.make_engine()
@@ -31,7 +34,7 @@ class ThreatEngineTests(unittest.TestCase):
         for index in range(rules.MASS_DELETE_THRESHOLD):
             engine.process_event(
                 {
-                    "type": "FILE_DELETED",
+                    "event_type": "FILE_DELETED",
                     "path": f"D:/ATLAS_TEST/file_{index}.txt",
                     "timestamp": time.time(),
                 }
@@ -51,7 +54,7 @@ class ThreatEngineTests(unittest.TestCase):
         for index in range(rules.MASS_DELETE_THRESHOLD + 3):
             engine.process_event(
                 {
-                    "type": "FILE_DELETED",
+                    "event_type": "FILE_DELETED",
                     "path": f"D:/ATLAS_TEST/file_{index}.txt",
                     "timestamp": time.time(),
                 }
@@ -69,7 +72,7 @@ class ThreatEngineTests(unittest.TestCase):
 
         engine.process_event(
             {
-                "type": "PROCESS_DETECTED",
+                "event_type": "PROCESS_DETECTED",
                 "process_name": "mimikatz.exe",
                 "pid": 1234,
                 "timestamp": time.time(),
@@ -92,7 +95,7 @@ class ThreatEngineTests(unittest.TestCase):
 
         engine.process_event(
             {
-                "type": "PROCESS_DETECTED",
+                "event_type": "PROCESS_DETECTED",
                 "process_name": "chrome.exe",
                 "pid": 1234,
                 "timestamp": time.time(),

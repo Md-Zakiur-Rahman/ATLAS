@@ -6,7 +6,14 @@ Verify all components work together
 
 import os
 import sys
+import pytest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+if not (os.getenv("SUPABASE_URL") and os.getenv("SUPABASE_KEY")):
+    pytest.skip(
+        "Supabase integration tests require SUPABASE_URL and SUPABASE_KEY.",
+        allow_module_level=True,
+    )
 
 def test_database_enhancements():
     """Test new database methods"""
