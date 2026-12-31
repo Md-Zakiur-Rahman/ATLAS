@@ -18,8 +18,10 @@ import time
 import sys
 from pathlib import Path
 from config.logging_config import get_logger
+from dotenv import load_dotenv
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+load_dotenv()
 
 
 with open("simulator/sim_config.json") as f:
@@ -53,9 +55,13 @@ def phase_2_brute_force() -> None:
     logger.info("Starting brute-force simulation phase")
     endpoint = CONFIG["auth_endpoint"]
     attempts = CONFIG["brute_force_attempts"]
+    simulator_email = os.getenv("SIMULATOR_EMAIL")
+    if not simulator_email:
+        raise RuntimeError("SIMULATOR_EMAIL must be set in the environment or .env.")
+
     for i in range(attempts):
         payload = {
-            "email": "victim@atlas.com",
+            "email": simulator_email,
             "password": f"wrongpassword{i}",
         }
         try:

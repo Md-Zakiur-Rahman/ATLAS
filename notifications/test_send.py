@@ -2,19 +2,23 @@
 ATLAS Notification Test Sender
 
 Usage:
-    python notifications/test_send.py --email zakiurrahman540@gmail.com
+    python notifications/test_send.py (uses TEST_EMAIL from .env)
 """
 
 import argparse
+import os
 import time
 import sys
 from pathlib import Path
 
 from config.logging_config import get_logger
+from dotenv import load_dotenv
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
+
+load_dotenv()
 
 from core.session import session
 from monitor.event_bus import event_bus
@@ -89,10 +93,12 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--email",
-        required=True,
+        default=os.getenv("TEST_EMAIL"),
         help="Recipient email used for session-bound alert tests",
     )
     args = parser.parse_args()
+    if not args.email:
+        parser.error("Set TEST_EMAIL in .env or provide --email.")
 
     publish_test_events(args.email)
 

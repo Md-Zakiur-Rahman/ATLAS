@@ -1,3 +1,15 @@
+import hashlib
+import os
+import time
+from datetime import datetime
+
+from dotenv import load_dotenv
+
+load_dotenv()
+app_secret = os.getenv("FLASK_SECRET_KEY")
+if not app_secret:
+    raise RuntimeError("FLASK_SECRET_KEY must be set before starting the API.")
+
 from flask import Flask, request, jsonify, Response
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
@@ -8,16 +20,11 @@ from auth.session_manager import session_manager
 from auth.otp_manager import otp_manager
 from monitor.event_bus import event_bus
 from monitor.network_monitor import network_monitor
-import time
-import os
-import hashlib
-from datetime import datetime
 from config.logging_config import get_logger
 
 
 app = Flask(__name__)
-# Load secret key from environment for session security. Fallback for development.
-app.secret_key = os.getenv("FLASK_SECRET_KEY") or "a-temporary-insecure-secret-key"
+app.secret_key = app_secret
 
 
 logger = get_logger("api")

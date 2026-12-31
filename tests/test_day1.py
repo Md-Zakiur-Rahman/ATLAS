@@ -6,10 +6,17 @@ Verify all components are working correctly
 
 import os
 import sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pytest
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+SUPABASE_CONFIGURED = bool(os.getenv("SUPABASE_URL") and os.getenv("SUPABASE_KEY"))
+SUPABASE_SKIP_REASON = "Requires SUPABASE_URL and SUPABASE_KEY."
 
 def test_database():
     """Test database initialization and operations"""
+    if not SUPABASE_CONFIGURED:
+        pytest.skip(SUPABASE_SKIP_REASON)
+
     print("\n[TEST] Testing Database Manager...")
     
     from database.db_manager import DatabaseManager
@@ -53,6 +60,9 @@ def test_database():
 
 def test_gui_imports():
     """Test GUI imports"""
+    if not SUPABASE_CONFIGURED:
+        pytest.skip(SUPABASE_SKIP_REASON)
+
     print("\n[TEST] Testing GUI Imports...")
     
     try:

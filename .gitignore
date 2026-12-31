@@ -3,6 +3,7 @@
 .env.example
 .env.*
 *.env
+!.env.example
 secrets.json
 config/secrets.py
 
@@ -18,6 +19,7 @@ dist/
 # Local Databases / Runtime State
 storage/
 logs/
+registered_user.json
 assets/feature_history.json
 assets/training_state.json
 assets/incident.png
