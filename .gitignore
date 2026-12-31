@@ -18,6 +18,7 @@ dist/
 # Local Databases / Runtime State
 storage/
 logs/
+registered_user.json
 assets/feature_history.json
 assets/training_state.json
 assets/incident.png

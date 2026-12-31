@@ -40,6 +40,8 @@ The normal launcher starts all monitors and analysis services in background thre
 
 ## Repository layout
 
+**Current code:** the repository-root directories and `main.py`; `blue_team_system/` is legacy.
+
 ```text
 ATLAS/
 ├── main.py                 # Main runtime and ML training entry point
@@ -60,6 +62,12 @@ ATLAS/
 ```
 
 `blue_team_system/` is a separate, older prototype with its own tests and requirements; the supported runtime documented here is the top-level `main.py` application.
+
+## Screenshots
+
+- Dashboard: _Screenshot placeholder_
+- Live alert: _Screenshot placeholder_
+- Forensic report: _Screenshot placeholder_
 
 ## Requirements
 

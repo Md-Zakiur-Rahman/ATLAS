@@ -6,7 +6,7 @@ Verify all components work together
 
 import os
 import sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 def test_database_enhancements():
     """Test new database methods"""
